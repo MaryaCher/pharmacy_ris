@@ -23,7 +23,7 @@ jobs:
 
     # 3. Восстанавливаем зависимости
     - name: Restore
-      run: dotnet restore PharmacyProject.sln
+      run: dotnet restore PharmacyProject.slnx
 
     # 4. Собираем
     - name: Build
