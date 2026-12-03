@@ -1,0 +1,64 @@
+@page "/medicines"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@inject MedicineApiService Api
+@inject NavigationManager Nav
+@attribute [Authorize]
+
+<AuthorizeView>
+    <Authorized>
+        <h3>Лекарства</h3>
+        <button class="btn btn-success mb-2" @onclick="GoToAdd">Добавить</button>
+        
+        @if (data == null)
+        {
+            <p>Загрузка...</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr><th>Id</th><th>Название</th><th>Цена</th><th>Остаток</th><th>Категория</th><th>Действия</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in data.Items)
+                    {
+                        <tr>
+                            <td>@m.Id</td>
+                            <td>@m.Name</td>
+                            <td>@m.Price</td>
+                            <td>@m.Stock</td>
+                            <td>@m.CategoryName</td>
+                            <td>
+                                <button class="btn btn-danger btn-sm" @onclick="() => Delete(m.Id)">Удалить</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p>Всего: @data.Total</p>
+        }
+    </Authorized>
+    <NotAuthorized>
+        <p>Требуется вход. <a href="/login">Войти</a></p>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private PagedResult? data;
+
+    protected override async Task OnInitializedAsync()
+    {
+        data = await Api.GetMedicinesAsync();
+    }
+     private void GoToAdd()
+    {
+        Nav.NavigateTo("/medicines/add");
+    }
+
+    private async Task Delete(int id)
+    {
+        await Api.DeleteAsync(id);
+        data = await Api.GetMedicinesAsync();
+    }
+}

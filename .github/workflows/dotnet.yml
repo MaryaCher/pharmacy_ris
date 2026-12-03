@@ -1,0 +1,46 @@
+name: .NET CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Скачиваем код
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    # 2. Устанавливаем .NET SDK
+    - name: Setup .NET 10
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    # 3. Восстанавливаем зависимости
+    - name: Restore
+      run: dotnet restore PharmacyProject.sln
+
+    # 4. Собираем
+    - name: Build
+      run: dotnet build PharmacyProject.sln --no-restore -c Release
+
+    # 5. Запускаем тесты
+    - name: Test
+      run: dotnet test Pharmacy_Tests/Pharmacy.Tests.csproj --no-build -c Release --verbosity normal
+
+    # 6. Публикуем API
+    - name: Publish API
+      run: dotnet publish Pharmacy_Api/Pharmacy.Api.csproj -c Release -o ./publish
+
+    # 7. Загружаем артефакт (готовую сборку)
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: api-publish
+        path: ./publish
+        retention-days: 7

@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-api
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/data/pharmacy.db
+      - Jwt__Key=PharmacySecretKeyForLocalDev_1234567890_ABCDEF
+      - Jwt__Issuer=PharmacyApi
+      - Jwt__Audience=PharmacyApiClients
+      - Jwt__ExpiresMinutes=60
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

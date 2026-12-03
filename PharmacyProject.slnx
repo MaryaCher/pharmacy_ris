@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Pharmacy_Api/">
+    <Project Path="Pharmacy_Api/Pharmacy.Api.csproj" />
+  </Folder>
+  <Folder Name="/Pharmacy_Client/">
+    <Project Path="Pharmacy_Client/Pharmacy.Client.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,38 @@
+@page "/medicines/add"
+@using Microsoft.AspNetCore.Authorization
+@inject MedicineApiService Api
+@inject NavigationManager Nav
+@attribute [Authorize(Roles = "Admin")]
+
+<h3>Добавить лекарство</h3>
+
+<EditForm Model="@model" OnValidSubmit="@HandleSave">
+    <DataAnnotationsValidator />
+    <div class="mb-3">
+        <label>Название</label>
+        <InputText @bind-Value="model.Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Цена</label>
+        <InputNumber @bind-Value="model.Price" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Остаток</label>
+        <InputNumber @bind-Value="model.Stock" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>CategoryId</label>
+        <InputNumber @bind-Value="model.CategoryId" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+</EditForm>
+
+@code {
+    private CreateMedicineDto model = new();
+
+    private async Task HandleSave()
+    {
+        await Api.CreateAsync(model);
+        Nav.NavigateTo("/medicines");
+    }
+}
