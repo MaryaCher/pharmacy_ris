@@ -27,7 +27,7 @@ jobs:
 
     # 4. Собираем
     - name: Build
-      run: dotnet build PharmacyProject.sln --no-restore -c Release
+      run: dotnet build PharmacyProject.slnx --no-restore -c Release
 
     # 5. Запускаем тесты
     - name: Test
