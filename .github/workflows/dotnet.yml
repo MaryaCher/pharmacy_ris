@@ -31,7 +31,7 @@ jobs:
 
     # 5. Запускаем тесты
     - name: Test
-      run: dotnet test Pharmacy_Tests/Pharmacy.Tests.csproj --no-build -c Release --verbosity normal
+      run: dotnet test Pharmacy_Tests/Pharmacy.Tests.csproj -c Release --verbosity normal
 
     # 6. Публикуем API
     - name: Publish API
